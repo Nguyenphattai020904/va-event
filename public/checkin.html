@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Check-in khách mời</title>
+    <link rel="stylesheet" href="/css/checkin.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card" id="card">
+        <h1 class="title">CHECK-IN KHÁCH MỜI</h1>
+
+        <div id="content">
+          <p class="label">Họ và tên</p>
+          <p class="value name" id="guest-name">...</p>
+
+          <p class="label">Đơn vị</p>
+          <p class="value" id="guest-dept">...</p>
+
+          <p class="label">Sự kiện</p>
+          <p class="value" id="event-name">...</p>
+
+          <p class="label" id="seat-label" style="display: none">Vị trí</p>
+          <p class="value" id="seat-value" style="display: none"></p>
+
+          <div id="status-box" class="status pending">
+            Trạng thái: <span id="status-text">Chưa check-in</span>
+          </div>
+
+          <div id="lucky-box" style="display: none">
+            <p class="label">Số may mắn</p>
+            <p class="lucky-number" id="lucky-number">000</p>
+          </div>
+
+          <button id="btn-confirm" class="btn btn-primary" type="button">
+            Xác nhận đã đến
+          </button>
+
+          <p class="note" id="info-note"></p>
+          <p class="error" id="error-msg" style="display: none"></p>
+        </div>
+      </div>
+    </div>
+
+    <script src="/config.js"></script>
+    <script src="/js/checkin.js" defer></script>
+  </body>
+</html>

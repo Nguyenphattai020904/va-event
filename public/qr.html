@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mã QR tham dự</title>
+    <link rel="stylesheet" href="/css/qr.css" />
+  </head>
+  <body>
+    <div class="hero">
+      <div class="card">
+        <div class="logo">VAS SCHOOLS</div>
+        <h1 class="title">MÃ QR CỦA BẠN</h1>
+        <p class="subtitle">Vui lòng phóng to và đưa cho Ban Tổ Chức khi tới nơi</p>
+
+        <div class="qr-panel">
+          <img id="qr-img" alt="QR Check-in" />
+          <div id="guest-name" style="font-size: 18px; font-weight: 700"></div>
+          <div id="guest-dept" style="color: #6b7280"></div>
+        </div>
+
+        <div class="info">
+          <div class="info-item">
+            <div class="label">Sự kiện</div>
+            <div id="event-name">—</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Mã tham chiếu</div>
+            <div id="guest-code">—</div>
+          </div>
+        </div>
+
+        <p class="note">
+          Nếu không quét được, xin vui lòng đọc mã tham chiếu để BTC hỗ trợ điểm danh.
+        </p>
+      </div>
+    </div>
+
+    <script src="/config.js"></script>
+    <script src="/js/qr.js" defer></script>
+  </body>
+</html>

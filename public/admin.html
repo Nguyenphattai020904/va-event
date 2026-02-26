@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Quản lý khách mời</title>
+    <link rel="stylesheet" href="/css/admin.css" />
+  </head>
+  <body>
+    <div class="page">
+      <h1>Trang quản lý khách mời</h1>
+
+      <div class="card">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="event-id">Event ID</label>
+            <input
+              id="event-id"
+              type="number"
+              min="1"
+              placeholder="Nhập event_id"
+            />
+          </div>
+          <div class="form-group">
+            <label for="secret">Admin Token</label>
+            <input
+              id="secret"
+              type="password"
+              placeholder="Nhập Bearer token (ADMIN_SECRET)"
+            />
+          </div>
+          <div class="form-group">
+            <label for="filter-status">Trạng thái</label>
+            <select id="filter-status">
+              <option value="">Tất cả</option>
+              <option value="pending">Chưa đến</option>
+              <option value="checked">Đã đến</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="search-text">Tìm kiếm</label>
+            <input
+              id="search-text"
+              type="text"
+              placeholder="Tên hoặc số điện thoại"
+            />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btn-load" class="btn" type="button">Tải danh sách</button>
+          <button
+            id="btn-send-lucky"
+            class="btn btn-secondary"
+            type="button"
+            disabled
+          >
+            Gửi ZNS số dự thưởng
+          </button>
+          <button id="btn-export" class="btn btn-secondary" type="button">
+            Xuất Excel (CSV)
+          </button>
+        </div>
+        <div class="status-bar" id="status-bar">Chưa tải dữ liệu.</div>
+        <div class="message" id="message"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top: 0">Gửi ZNS Dự thưởng Đợt 2 (Tự động)</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lucky2-name">Họ và tên</label>
+            <input
+              id="lucky2-name"
+              type="text"
+              placeholder="Ví dụ: Nguyễn Văn A"
+            />
+          </div>
+          <div class="form-group">
+            <label for="lucky2-phone">Số điện thoại</label>
+            <input id="lucky2-phone" type="tel" placeholder="0912345678" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="lucky2-hq">Trụ sở</label>
+            <input
+              id="lucky2-hq"
+              type="text"
+              placeholder="Tân Bình, Hà Nội..."
+            />
+          </div>
+        </div>
+        <div class="actions">
+          <button
+            id="btn-send-lucky2-manual"
+            class="btn btn-primary"
+            type="button"
+          >
+            Gửi ZNS Dự thưởng Đợt 2 (Random 000-700)
+          </button>
+        </div>
+        <div class="message" id="lucky2-message"></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top: 0">Tạo khách tại chỗ</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="manual-event-id">Event ID</label>
+            <input
+              id="manual-event-id"
+              type="number"
+              min="1"
+              placeholder="Nhập event_id"
+            />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="manual-name">Họ và tên</label>
+            <input
+              id="manual-name"
+              type="text"
+              placeholder="Ví dụ: Nguyễn Văn A"
+            />
+          </div>
+          <div class="form-group">
+            <label for="manual-phone">Số điện thoại</label>
+            <input id="manual-phone" type="tel" placeholder="0912345678" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="manual-hq">Trụ sở</label>
+            <input id="manual-hq" type="text" placeholder="Trụ sở" />
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btn-create-guest" class="btn" type="button">
+            Tạo khách mời
+          </button>
+        </div>
+        <div class="message" id="create-message"></div>
+      </div>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr>
+              <th>Chọn</th>
+              <th>Họ và tên</th>
+              <th>Phone</th>
+              <th>Đơn vị</th>
+              <th>Trụ sở</th>
+              <th>Trạng thái</th>
+              <th>Tham gia thưởng</th>
+              <th>Số lần 1</th>
+              <th>Số lần 2</th>
+              <th>Check-in lúc</th>
+            </tr>
+          </thead>
+          <tbody id="guest-table">
+            <tr>
+              <td colspan="8" style="text-align: center; color: #94a3b8">
+                Chưa có dữ liệu.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <script src="/config.js"></script>
+    <script src="/js/admin.js" defer></script>
+  </body>
+</html>

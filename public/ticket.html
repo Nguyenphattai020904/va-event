@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vé tham dự</title>
+    <link rel="stylesheet" href="/css/ticket.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="card" id="card">
+        <h1 class="title">VÉ THAM DỰ SỰ KIỆN</h1>
+
+        <div id="info">
+          <p class="label">Họ và tên</p>
+          <p class="value name" id="guest-name">...</p>
+
+          <p class="label">Đơn vị</p>
+          <p class="value" id="guest-dept">...</p>
+
+          <p class="label">Sự kiện</p>
+          <p class="value" id="event-name">...</p>
+
+          <p class="label" id="seat-label" style="display: none">Vị trí</p>
+          <p class="value" id="seat-value" style="display: none"></p>
+        </div>
+
+        <div class="qr-box">
+          <img id="qr-img" alt="QR check-in" />
+          <p class="note">
+            Phóng to màn hình này và đưa cho Ban Tổ Chức quét khi đến nơi.
+          </p>
+        </div>
+
+        <p class="note" id="uuid-note"></p>
+      </div>
+    </div>
+
+    <script src="/config.js"></script>
+    <script src="/js/ticket.js" defer></script>
+  </body>
+</html>
